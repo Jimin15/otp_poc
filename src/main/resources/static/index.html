@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>아임포트 본인인증 테스트</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.iamport.kr/js/iamport.payment-1.2.0.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        button { font-size: 1.2rem; padding: 15px 30px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<button id="cert-btn">본인인증 하기</button>
+
+<script>
+    $(document).ready(function () {
+        var IMP = window.IMP;
+        IMP.init("imp17086516"); // 본인 '가맹점 식별코드'
+
+        $('#cert-btn').on('click', function () {
+            // 본인인증 함수(IMP.certification)를 사용해야 합니다.
+            IMP.certification({
+                merchant_uid: "cert_" + new Date().getTime(),
+                popup: true
+            }, function (rsp) { // 콜백 함수
+                if (rsp.success) {
+                    fetch('/api/certification/' + rsp.imp_uid)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.response.certified) {
+                                alert("본인인증이 완료되었습니다.\n이름: " + data.response.name);
+                            } else {
+                                alert("서버 검증에 실패했습니다.");
+                            }
+                        });
+                } else {
+                    alert("인증에 실패하였습니다. 에러 메시지: " + rsp.error_msg);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

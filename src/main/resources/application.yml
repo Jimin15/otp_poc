@@ -1,4 +1,8 @@
+server:
+  port: 8080
+
 coolsms:
   api-key: NCSCRBW2VFOWKGL5
   api-secret: APYOPRBONWQNXMOZ9SPY7HHW1WPCE68Y
-  sender-phone: "01037681749" # 등록한 발신번호
+  sender-phone: "01037681749"  # 등록한 발신번호
+
